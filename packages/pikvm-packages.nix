@@ -5,13 +5,13 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "pikvm-packages";
-  version = "0-unstable-2026-12-08";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "pikvm";
     repo = "packages";
-    rev = "aa88afeea7b3330fbbedf10d129abc94bfa0b436";
-    hash = "sha256-2S4Mkdvps6jIdmAE40/at2j9avX+4rizX1R5Yv/drgU=";
+    rev = "ff06b8af6129d359c34f70c8cbe0b31880952162";
+    hash = "sha256-B8Y/7OcNDHUkNkHa98loJU5VA1e6VSh8boiQktjZZGA=";
   };
 
   dontConfigure = true;

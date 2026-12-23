@@ -1,6 +1,8 @@
 {
+  lib,
   pkgs,
   kvmdPackages,
+  nixos-raspberrypi,
   ...
 }: let
   patchDir = "${kvmdPackages.${pkgs.stdenv.hostPlatform.system}.pikvm-packages}/packages/linux-rpi-pikvm";
@@ -40,6 +42,10 @@ in {
   };
 
   boot.kernelModules = ["dwc2"];
+  # Since nvmd/nixos-raspberrypi#216 the default kernel is built from the
+  # consumer's pkgs, which misses the cache our CI fills. Priority 900 beats
+  # that mkDefault while still letting hosts override.
+  boot.kernelPackages = lib.mkOverride 900 nixos-raspberrypi.packages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_rpi4;
   boot.kernelPatches = pikvmKernelPatches;
 
   # /dev/vcio defaults to root-only 0600; kvmd runs unprivileged and needs

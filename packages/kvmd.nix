@@ -104,14 +104,14 @@
 in
   python.pkgs.buildPythonApplication (finalAttrs: {
     pname = "kvmd";
-    version = "4.246";
+    version = "4.247";
     format = "setuptools";
 
     src = fetchFromGitHub {
       owner = "pikvm";
       repo = "kvmd";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-W80gOkI+eXCv2e6yA6JuLN04JppZLrmv713ZiwsZjUQ=";
+      hash = "sha256-9i5rJGwjhQtfvDRVMsAJbPBazuobU2ySbz+GHj9+Fd4=";
     };
 
     propagatedBuildInputs = allPythonDeps python.pkgs;
